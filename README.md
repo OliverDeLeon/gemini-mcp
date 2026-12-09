@@ -11,6 +11,7 @@ Servidor MCP mínimo que expone Gemini como herramienta para Claude (app de escr
 | `analyze_youtube` | Resumir o preguntar sobre un vídeo de YouTube |
 | `analyze_file` | Analizar PDFs largos, vídeos, audios o imágenes locales |
 | `generate_image` | Generar imágenes (se guardan en `~/gemini-output`) |
+| `list_models` | Ver qué modelos tiene disponibles tu API key |
 
 ## 1. Requisitos
 
@@ -65,12 +66,13 @@ claude mcp add gemini -e GEMINI_API_KEY=TU_API_KEY -- python /RUTA/ABSOLUTA/gemi
 | Variable | Por defecto | Notas |
 |---|---|---|
 | `GEMINI_MODEL` | `gemini-4-hydrogen` | Modelo general por defecto de Google (dic. 2026). Si te da error de cuota, prueba `gemini-3.5-flash-lite` (más barato) o `gemini-4-neon` (más potente) |
-| `GEMINI_IMAGE_MODEL` | `gemini-nano-banana-2.1` | Para 4K y maquetación: `gemini-3-pro-image` |
-
-Si salen modelos nuevos, pídele a Claude que use la herramienta `list_models` para ver cuáles tiene disponibles tu API key.
+| `GEMINI_IMAGE_MODEL` | `gemini-nano-banana-2.1` | Para 4K y maquetación: `gemini-3-pro-image`. El nivel gratuito de la API no permite generar imágenes: hace falta activar la facturación |
+| `GEMINI_FALLBACK_MODELS` | `gemini-4-neon,gemini-3.8-flash` | Modelos de reserva si el principal está saturado (503) o sin cuota (429). Si fallan todos, devuelve el error en vez de usar un modelo peor |
 | `GEMINI_ALLOWED_DIR` | tu home | Única carpeta que `analyze_file` puede leer |
 | `GEMINI_OUTPUT_DIR` | `~/gemini-output` | |
 | `MCP_TRANSPORT` | `stdio` | `streamable-http` para desplegarlo en remoto |
+
+Si salen modelos nuevos, pídele a Claude que use la herramienta `list_models` para ver cuáles tiene disponibles tu API key.
 
 ## Seguridad
 
